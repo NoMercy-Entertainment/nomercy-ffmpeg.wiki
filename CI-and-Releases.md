@@ -86,7 +86,7 @@ A separate job then ticks the PR checklist. It ticks a box only from a verdict t
 
 If a runner is offline, its box stays empty and the PR cannot merge. That is the same result as nobody having tested it.
 
-The checklist has one line per platform. It has one more line for hardware acceleration (NVENC, AMF, VPL, VideoToolbox). That line ticks when the acceleration was exercised somewhere on the test machines.
+The checklist has one line per platform. It has one more line for hardware acceleration (NVENC, AMF, VPL). That line ticks when the acceleration was exercised somewhere on the test machines.
 
 Verify RC never runs a PR from a fork.
 
@@ -100,9 +100,9 @@ A PR into `master` can merge when all of these hold:
 | `pr-build` is green | The build, export, smoke and unit tests passed. |
 | One approving review | Stale approvals are dismissed on a new push. |
 | Conversations are resolved | |
-| Squash merge | It is the only allowed merge method. |
+| Squash merge | Squash only (repository setting). |
 
-The `.github/scripts/setup-branch-protection.sh` script holds the protection rules.
+The `.github/scripts/setup-branch-protection.sh` script sets the required checks, approvals and conversation resolution. The merge method is not set by that script.
 
 ## One build, one release candidate
 

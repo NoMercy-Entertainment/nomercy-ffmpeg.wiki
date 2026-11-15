@@ -52,7 +52,7 @@ Three folders hold steps for one target only.
 |---|---|
 | `scripts/includes/darwin/` | `TARGET_OS` is `darwin`. |
 | `scripts/includes/windows/` | `TARGET_OS` is `windows`. |
-| `scripts/includes/linux/` | any other target. |
+| `scripts/includes/linux/` | any other target (currently empty). |
 
 `init.sh` copies those scripts into `/scripts/` before it runs the steps. A script with the same name as a shared step replaces it for that target. Example: `scripts/includes/darwin/50-librsvg.sh` replaces `scripts/50-librsvg.sh` on macOS.
 
