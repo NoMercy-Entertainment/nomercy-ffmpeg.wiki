@@ -15,6 +15,10 @@ These pages describe the latest release, v1.0.47.
 | Use the binary from Node.js or a CI script | [npm-Package](npm-Package) |
 | Check what protects a release | [Security](Security) |
 | Read the licence | [License](License) |
+| Use a filter, muxer or protocol that stock FFmpeg lacks | [Filter-stemsplit](Filter-stemsplit), [Filter-lyricsalign](Filter-lyricsalign), [Muxer-Sprite-Sheet](Muxer-Sprite-Sheet), [Protocol-dvdread](Protocol-dvdread) (the sidebar lists all of them) |
+| Use the GPU | [GPU-Acceleration](GPU-Acceleration), [Metal](Metal) |
+| See which codec libraries are built in | [Codecs-and-Libraries](Codecs-and-Libraries) |
+| Contribute or build it yourself | [Contributing](Contributing), [Building-Locally](Building-Locally), [Architecture](Architecture) |
 
 ## What you get
 
