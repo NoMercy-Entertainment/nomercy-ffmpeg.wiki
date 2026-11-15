@@ -28,4 +28,12 @@ Some CVEs affect a version we build, and the project that owns the code has no f
 
 ## Reporting a problem
 
-Open an issue on the [repository](https://github.com/NoMercy-Entertainment/nomercy-ffmpeg/issues), or write to support@nomercy.tv.
+**A security vulnerability:** report it privately. Do not open a public issue.
+
+1. Go to the repository's [Security tab](https://github.com/NoMercy-Entertainment/nomercy-ffmpeg/security).
+2. Choose **Report a vulnerability**.
+3. Describe the problem, the affected release and platform, and how to reproduce it.
+
+Only the maintainers see the report. It stays private until a fix is released.
+
+**Any other problem:** open an [issue](https://github.com/NoMercy-Entertainment/nomercy-ffmpeg/issues), or write to support@nomercy.tv.

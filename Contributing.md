@@ -47,8 +47,8 @@ Match the style of the file you edit.
 | Part | Rule |
 |---|---|
 | Build scripts | Numbered files in `scripts/`, one library or patch each. They start with `#!/bin/bash`. |
-| Versions | The version sits in a variable at the top of the script. Pin a download with its SHA-256. |
-| Helpers | Use `add_enable` and `add_cflag` to add configure flags, `log` to write to the step log and `retry` for network commands. They are in `scripts/init/helpers.sh`. |
+| Versions | The version sits in a variable at the top of the script. A new download gets a pinned SHA-256 where the project publishes one. Older scripts do not all do this yet. |
+| Helpers | Use `add_enable` and `add_cflag` to add configure flags and `log` to write to the step log. They are in `scripts/init/helpers.sh`. Use `retry` for network commands; the base image installs it as `/usr/local/bin/retry`. |
 | Errors | Stop the step on a failed command, for example with `exit 1`. Do not hide a failure. |
 | Other shell files | The runtime and test helpers use `set -euo pipefail`. |
 
