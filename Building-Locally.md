@@ -7,11 +7,11 @@ You can build any platform on your own machine. Use this to test a change before
 | Need | Why |
 |---|---|
 | Docker with Docker Compose | Every build runs in a container. |
-| A lot of disk space and time | The base image and each platform are long builds. Plan for hours, not minutes. |
+| A lot of disk space and time | The base image is about 31 GB when built locally. Each platform image is 0.35 to 0.66 GB. The builds take hours, not minutes. |
 | Git | To clone the repository. |
 | Bash or PowerShell | To run the test scripts. |
 
-You can build all seven platforms on one Linux x86_64 machine. The Windows, macOS and FreeBSD binaries are cross compiled.
+You can build all seven platforms on one Linux x86_64 machine. The Linux ARM64, Windows, macOS and FreeBSD binaries are cross compiled.
 
 ## The compose services
 
@@ -45,6 +45,8 @@ Local archives carry no release tag. Release archives are named `ffmpeg-9.0-<pla
    docker compose --progress=plain build ffmpeg-base
    ```
 
+   `docker pull nomercyentertainment/ffmpeg-base:latest` skips this build, unless `ffmpeg-base.dockerfile` changed.
+
 3. Build the platform image. The numbered steps in `scripts/` run here.
 
    ```sh
@@ -72,6 +74,8 @@ For a Windows archive use `unzip output/ffmpeg-9.0-windows-x86_64.zip -d work`.
 
 You can only run the binary of your own platform. The other archives are for the test machines.
 
+A local build has no built-in AACS key database and does not link AACS and BD+ into libbluray. Those files are not in the public repository; the project's CI adds them. Everything else matches the release.
+
 ## Run the tests
 
 Run the checks from the repository root.
@@ -93,12 +97,15 @@ What each script checks is on [Testing](Testing).
 
 ## Build all platforms
 
-```sh
-docker compose --progress=plain build
-docker compose up --abort-on-container-exit
-```
+Build the base image first, then every platform image. Then run each service once, one after the other. Each run copies its archive to `./output`.
 
-The platform services depend on `ffmpeg-base`, so compose builds the base first.
+```sh
+docker compose --progress=plain build ffmpeg-base
+docker compose --progress=plain build
+for p in linux-x86_64 linux-aarch64 windows-x86_64 windows-aarch64 darwin-x86_64 darwin-arm64 freebsd-x86_64; do
+  docker compose run --rm ffmpeg-$p
+done
+```
 
 ## Options
 

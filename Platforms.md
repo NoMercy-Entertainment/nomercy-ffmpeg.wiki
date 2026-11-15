@@ -5,7 +5,7 @@ Seven platforms are built and released. Each has one archive. Codec libraries ar
 | Platform | Architecture | Runtime it uses |
 |---|---|---|
 | Linux | x86_64 | The system glibc, 2.35 or newer. Codec, C++ and OpenMP libraries are static. |
-| Linux | aarch64 | Fully static. Keeps its hardware paths and Vulkan. |
+| Linux | aarch64 | Fully static. VAAPI, NVENC/CUDA and Vulkan are compiled in. Not verified on hardware. |
 | Windows | x86_64 | Windows system DLLs |
 | Windows | aarch64 (ARM64) | Windows system DLLs |
 | macOS | x86_64 | Apple system libraries and frameworks |
@@ -34,7 +34,7 @@ The archive ships no `.so` files.
 
 ## Linux aarch64
 
-One fully static build. It does not depend on the system glibc.
+One fully static build. It does not depend on the system glibc. No ARM GPU has been exercised. See [GPU-Acceleration](GPU-Acceleration#linux-and-freebsd-runtime).
 
 ## Windows ARM64
 

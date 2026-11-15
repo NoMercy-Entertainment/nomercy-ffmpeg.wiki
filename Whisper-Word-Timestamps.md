@@ -77,6 +77,6 @@ This is the one default that changed in v1.0.45. Everything else is byte for byt
 
 ## Platform notes
 
-The patched filter is in every platform archive. You need a ggml model file. The release archives do not contain one. A `dtw` preset needs the matching model.
+The patched filter is in every platform archive. You need a ggml model file. The release archives do not contain one. Get whisper.cpp models from <https://huggingface.co/ggerganov/whisper.cpp>. A `dtw` preset needs the matching model.
 
 For GPU and CPU details see [GPU-Acceleration](GPU-Acceleration), [Metal](Metal) and [CPU-Instruction-Sets](CPU-Instruction-Sets).

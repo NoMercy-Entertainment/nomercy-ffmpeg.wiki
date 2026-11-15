@@ -20,7 +20,7 @@ The input is a bitmap subtitle stream: `dvd_subtitle` or `hdmv_pgs_subtitle`.
 
 ## You need the Tesseract language data
 
-The archives do not contain `.traineddata` files. Tesseract needs the file for the language you ask for, for example `eng.traineddata`. Give it the folder in one of two ways:
+The archives do not contain `.traineddata` files. Tesseract needs the file for the language you ask for, for example `eng.traineddata`. Get the files from <https://github.com/tesseract-ocr/tessdata>. Give it the folder in one of two ways:
 
 - Set the `TESSDATA_PREFIX` environment variable.
 - Pass `-datapath /path/to/tessdata`.

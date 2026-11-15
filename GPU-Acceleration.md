@@ -83,7 +83,7 @@ Measured by the project on one RTX 3070: 30 s of audio, twenty runs each, whole-
 
 ### RoFormer
 
-Under `auto`, RoFormer goes to the best-ranked device of a backend that the build enables for `auto`. `ffmpeg -h filter=stemsplit` ends with the list. The v1.0.47 Linux x86_64 binary says `Backends enabled for use_gpu=auto: vulkan.` On macOS the list is empty, so `auto` is the CPU.
+Under `auto`, RoFormer goes to the best-ranked device of a backend that the build enables for `auto`. `ffmpeg -h filter=stemsplit` ends with the list. The v1.0.47 Linux x86_64 binary says `Backends enabled for use_gpu=auto: vulkan.` On macOS both darwin binaries print `Backends enabled for use_gpu=auto: none.`, so `auto` is the CPU.
 
 A GPU is taken only when all of this is true:
 

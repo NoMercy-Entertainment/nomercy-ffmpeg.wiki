@@ -10,7 +10,7 @@ The filter comes from the ffmpeg-beatdetect project, pinned to a release. This b
 ffmpeg -hide_banner -nostats -i song.flac -af beatdetect,ametadata=mode=print:file=- -f null - | tail -12
 ```
 
-Typical end of the output:
+Excerpt of the output:
 
 ```
 lavfi.beatdetect.bpm=128.01101
@@ -98,8 +98,4 @@ ffmpeg -hide_banner -nostats -i song.flac -af beatdetect -f null - 2>&1 \
 
 The filter is in every platform archive. It needs no model and no extra files. It is built into FFmpeg without extra libraries.
 
-## Since
-
-| Version | Change |
-|---|---|
-| v1.0.46 and v1.0.47 | Both ship beatdetect 1.4.0. |
+Both v1.0.46 and v1.0.47 ship beatdetect 1.4.0.

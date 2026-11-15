@@ -29,7 +29,7 @@ ffmpeg -i song.flac -af "stemsplit=model=spleeter-2stems-f16.gguf:stem=vocals" v
 | `zeros` | Silences the high band in every stem. This is upstream Spleeter, bit for bit. |
 | `average` | Tiles each frame's mean mask across the high band. |
 
-`extend` is the default because `passthrough` makes the accompaniment step up as it crosses 11,025 Hz. On a piano-and-voice ballad that step measured +14.0 dB. Under `extend` the same measurement is -0.4 dB. The vocal stem also gets its 11 to 18 kHz sibilance and breath back.
+`extend` is the default because `passthrough` makes the accompaniment step up as it crosses 11,025 Hz. On a piano-and-voice ballad that step measured +14.0 dB. Under `extend` the same measurement is -0.4 dB. The vocal stem also gets its 11 to 18 kHz sibilance and breath back. The stemsplit project measured about 38 dB back in 11 to 14 kHz and about 51 dB in 14 to 18 kHz. Nothing changes inside the modelled band.
 
 ## Speed and memory
 

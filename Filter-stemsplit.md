@@ -159,7 +159,7 @@ Details, escape hatches and measurements are on [GPU-Acceleration](GPU-Accelerat
 | `spleeter-2stems-f16.gguf` | [nomercy-stemsplit-models, release v2026.10.31](https://github.com/NoMercy-Entertainment/nomercy-stemsplit-models/releases/tag/v2026.10.31) | 39,319,552 bytes |
 | Four RoFormer files | the same release | 639 MB to 913 MB each |
 
-The release is public. No token is needed. Every file has a `.sha256` sidecar. `manifest.json` lists them all and `manifest.json.sig` signs it. The four RoFormer SHA-256 values are on [Filter-stemsplit-RoFormer](Filter-stemsplit-RoFormer#the-four-models). The Spleeter file has this SHA-256: `155dc9d2e2eef70ad633af98134df29a5273defaeb98ef013d46251faa69d0ad`.
+The release is public. No token is needed. Every file has a `.sha256` sidecar. `manifest.json` lists them all and `manifest.json.sig` signs it (the models release; FFmpeg releases ship no signature). The four RoFormer SHA-256 values are on [Filter-stemsplit-RoFormer](Filter-stemsplit-RoFormer#the-four-models). The Spleeter file has this SHA-256: `155dc9d2e2eef70ad633af98134df29a5273defaeb98ef013d46251faa69d0ad`.
 
 Direct link to the Spleeter file:
 
@@ -170,7 +170,7 @@ https://github.com/NoMercy-Entertainment/nomercy-stemsplit-models/releases/downl
 ## Platform notes
 
 - The filter is in every platform archive.
-- GPU use needs a Vulkan loader and a driver from the host. Nothing graphics-related is bundled. See [Platforms](Platforms).
+- GPU use needs a Vulkan loader and a driver from the host. Nothing graphics-related is bundled. macOS has no Vulkan. See [GPU-Acceleration](GPU-Acceleration#linux-and-freebsd-runtime).
 - A machine without a usable GPU runs on the CPU. The command line does not change.
 
 ## Since

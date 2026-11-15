@@ -122,13 +122,20 @@ Some libraries are not built on every platform. See [Differences between platfor
 | JPEG XL | `libjxl` and `libjxl_anim`, encode and decode, RGB, RGBA and gray at 8-bit, 16-bit and float. All seven platforms. | [Examples below](#examples) |
 | HAP, HAP Alpha, HAP Q | The `hap` encoder through Snappy. `-format` takes `hap`, `hap_alpha` or `hap_q`. | [Examples below](#examples) |
 | APV | The `liboapv` encoder, including `yuva444p10le`. | [Examples below](#examples) |
-| HEVC with alpha | Alpha-layer support for HEVC files from Apple VideoToolbox. | [HEVC-Alpha](HEVC-Alpha) |
-| AVS2 | `libdavs2` decoder and `libxavs2` encoder. | |
-| AV1 | `libsvtav1`, `libaom-av1`, `librav1e` encoders. `libdav1d` and `libaom-av1` decoders. | |
-| AAC | `libfdk_aac`, which needs `--enable-nonfree`. | |
-| Others | x264, x265, libvpx (VP8, VP9), Xvid, Theora, OpenJPEG, WebP, Opus, Vorbis, LAME, TwoLAME. | |
+| HEVC with alpha | `ffprobe` reports `yuva420p` for the stream of an HEVC file with an alpha layer. | [HEVC-Alpha](HEVC-Alpha) |
 
 JPEG XL, HAP and APV encoding arrived in v1.0.46. In v1.0.45 and earlier there was no encoder for `hap` or `liboapv`, and `jpegxl` had neither decoder nor encoder.
+
+### Other codecs in the build
+
+These come from the bundled libraries. They are not NoMercy additions.
+
+| Codec | What is built in |
+|---|---|
+| AVS2 | `libdavs2` decoder and `libxavs2` encoder. |
+| AV1 | `libsvtav1`, `libaom-av1`, `librav1e` encoders. `libdav1d` and `libaom-av1` decoders. |
+| AAC | `libfdk_aac`, which needs `--enable-nonfree`. |
+| Others | x264, x265, libvpx (VP8, VP9), Xvid, Theora, OpenJPEG, WebP, Opus, Vorbis, LAME, TwoLAME. |
 
 ### Examples
 
@@ -166,8 +173,8 @@ Each has its own page.
 | `vobsub` | Muxer | [Muxer-VOBsub](Muxer-VOBsub) |
 | `spritevtt` | Muxer | [Muxer-Sprite-Sheet](Muxer-Sprite-Sheet) |
 | `chapters_vtt` | Muxer | [Muxer-Chapter-VTT](Muxer-Chapter-VTT) |
-| `dvdread://` | Input protocol | [Protocol-dvdread](Protocol-dvdread) |
-| `omnidrive://` | Input protocol | [Protocol-OmniDrive](Protocol-OmniDrive) |
+| `dvdread:` | Input protocol | [Protocol-dvdread](Protocol-dvdread) |
+| `omnidrive:` | Input protocol | [Protocol-OmniDrive](Protocol-OmniDrive) |
 | HLS master playlist | Muxer patch | [HLS-Master-Playlist](HLS-Master-Playlist) |
 | Blu-ray AACS and BD+ | Libraries linked into libbluray | [AACS-and-BDplus](AACS-and-BDplus) |
 | Automatic output directories | Option | [Auto-Create-Directories](Auto-Create-Directories) |

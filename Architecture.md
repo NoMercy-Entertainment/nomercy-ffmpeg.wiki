@@ -42,7 +42,7 @@ Each step uses small helpers from `scripts/init/helpers.sh`.
 | `add_extralib` | Adds a library to the final link. |
 | `log` | Writes to the step's log. |
 
-After the last step, the platform file runs `./configure` with every collected `--enable` flag, builds FFmpeg, and calls `scripts/init/package.sh`. That script copies `ffmpeg` and `ffprobe` (and `ffplay` when it exists), signs the binary on macOS, and writes `ffmpeg-9.0-<platform>.tar.gz` or `.zip`.
+After the last step, the platform file runs `./configure` with every collected `--enable` flag, builds FFmpeg, and calls `scripts/init/package.sh`. That script copies `ffmpeg` and `ffprobe` (and `ffplay` when it exists), puts the `espeak-ng-data/` folder next to them, signs the binary on macOS, and writes `ffmpeg-9.0-<platform>.tar.gz` or `.zip`.
 
 ## Per-target steps
 

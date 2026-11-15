@@ -62,6 +62,8 @@ A PR from `dev` to `master` starts the build. These jobs run in order:
 6. **Trivy** scans every image. The results go to GitHub code scanning. See [Security](Security).
 7. **Publish** a prerelease named `vX.Y.Z-rc`, with the archives, a `.sha256` file for each, and `manifest.json`.
 
+On darwin-arm64, Metal checks run on Apple Silicon. They report; they do not block the release.
+
 Every push to the PR builds and publishes the candidate again. The old one is deleted first.
 
 A PR check, `pr-build`, is green only when the whole path passed.
@@ -72,7 +74,7 @@ When the build for the PR succeeds, Verify RC runs. It tests the exact candidate
 
 | Platform | Where it runs |
 |---|---|
-| linux-x86_64, linux-aarch64, windows-x86_64, darwin-x86_64, darwin-arm64, freebsd-x86_64 | The project's self-hosted runners, on real machines. |
+| linux-x86_64, linux-aarch64, windows-x86_64, darwin-x86_64, darwin-arm64, freebsd-x86_64 | The project's self-hosted runners. |
 | windows-aarch64 | GitHub's hosted `windows-11-arm` runner. |
 
 Each job does this:

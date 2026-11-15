@@ -33,7 +33,7 @@ ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of csv=p=0 al
 ffmpeg -i alpha.mov -vf alphaextract -c:v libx264 mask.mp4
 ```
 
-The first command prints `yuva420p` on this build.
+The first command should print `yuva420p` (not run, see Verification).
 
 ## Options
 

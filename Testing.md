@@ -42,7 +42,7 @@ A runner cannot execute a binary built for another CPU or another OS. For those 
 The smoke job also runs these checks on every platform the runner can execute:
 
 - the ggml CPU variant dispatcher is present, and `NOMERCY_GGML_CPU` can never stop the binary from starting (see [CPU Instruction Sets](CPU-Instruction-Sets)),
-- JPEG XL, HAP and APV encoders work on a generated clip (see [HEVC Alpha](HEVC-Alpha)),
+- JPEG XL, HAP and APV encoders work on a generated clip (see [Codecs-and-Libraries](Codecs-and-Libraries#examples)),
 - the stemsplit release gates (see [Filter-stemsplit](Filter-stemsplit)),
 - on Linux x86_64: the whisper checks, the lyricsalign checks, and a run on hosts with glibc 2.35, 2.36, 2.39 and 2.43 (`tests/lib/glibc-hosts.sh`, which needs Docker).
 

@@ -116,7 +116,7 @@ Three rules apply. Each only moves a start earlier. None moves it before the pre
 
 ### Words
 
-`words[]` has one entry per whitespace token of the text line. A token that espeak does not speak (`-`, `...`) gets no entry.
+`words[]` has one entry per whitespace token of the text line. A token that espeak does not speak (`-`, `...`) gets no entry. A token such as `1999` is one entry that covers the several words espeak says ("nineteen ninety nine").
 
 espeak-ng sometimes writes two tokens as one word. For example en-us says "of the" as one word. Since 1.1.0:
 
@@ -135,7 +135,7 @@ Every forwarded frame carries `lavfi.lyricsalign.backend`, `lavfi.lyricsalign.cp
 | Asset | Where |
 |---|---|
 | `wav2vec2-xlsr-53-espeak-cv-ft-f16.gguf`, about 630 MB | [nomercy-lyricsalign-models](https://github.com/NoMercy-Entertainment/nomercy-lyricsalign-models), release v2026.11.05 |
-| `espeak-ng-data`, every voice, about 19 MB | In every platform archive, next to the binary. |
+| `espeak-ng-data`, every voice, about 18 MB | In every platform archive, next to the binary. |
 
 The model file is not in a platform archive. Download it:
 
@@ -146,19 +146,21 @@ sha256 b1474de65e4a966046d390f191af092e718e5e773dcedc5398f31057ee2d38b4
 
 espeak-ng 1.52.0 (GPL-3.0-or-later) is linked statically. See [License](License) and [Codecs-and-Libraries](Codecs-and-Libraries).
 
+The repository has `tools/wav2vec2-gguf`. It converts the wav2vec2 checkpoint to GGUF and checks the result. The filter reads the vocabulary and the layer sizes from the file.
+
 ## Speed
 
 `lyricsalign` is an offline filter. It has no speed gate. These are measurements, not promises. A run with a real backing makes two model passes.
 
 | Machine | Input | Result |
 |---|---|---|
-| Lab CPU | 11 s JFK clip, model load included | 29.9 s with one thread, 12.4 s with four, per model pass |
+| A test CPU | 11 s JFK clip, model load included | 29.9 s with one thread, 12.4 s with four, per model pass |
 | i7-10700K, Windows build, vocals doubling as backing | 11 s JFK clip | 15.3 s with `threads=0` (four threads), 9.2 s with `threads=8` |
 | i7-10700K, Windows build | 253 s stereo track | 304 s and 194 s, about 1.2 and 0.8 times its own length |
 
 ## Accuracy
 
-On the Lyrics Creator reference set (12 hand-verified tracks, 627 verified written lines), 591 lines (94.3 %) are within 0.2 s of the verified time with 1.1.0. v1.0.46 had 586 (93.5 %). No track got worse.
+On a hand-verified reference set (12 tracks, 627 verified written lines), 591 lines (94.3 %) are within 0.2 s of the verified time with 1.1.0. v1.0.46 had 586 (93.5 %). No track got worse.
 
 ## Since
 

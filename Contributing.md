@@ -40,6 +40,22 @@ A maintainer builds all seven platforms and runs the tests on real hardware befo
 - No change to a released behaviour without a note. Users and the NoMercy MediaServer depend on the archives.
 - A local build of at least one platform. See [Building Locally](Building-Locally).
 
+## Code style
+
+Match the style of the file you edit.
+
+| Part | Rule |
+|---|---|
+| Build scripts | Numbered files in `scripts/`, one library or patch each. They start with `#!/bin/bash`. |
+| Versions | The version sits in a variable at the top of the script. Pin a download with its SHA-256. |
+| Helpers | Use `add_enable` and `add_cflag` to add configure flags, `log` to write to the step log and `retry` for network commands. They are in `scripts/init/helpers.sh`. |
+| Errors | Stop the step on a failed command, for example with `exit 1`. Do not hide a failure. |
+| Other shell files | The runtime and test helpers use `set -euo pipefail`. |
+
+## The PR template
+
+The repository's PR template is the release checklist. It is for PRs from `dev` to `master`. In a PR from your fork into `dev`, replace it with your own description: what changed, why, which platforms it touches, and what you tested.
+
 ## Commit messages
 
 Use the form `type(scope): short description`. Example: `fix(hls): keep INDEPENDENT-SEGMENTS in the master playlist`.

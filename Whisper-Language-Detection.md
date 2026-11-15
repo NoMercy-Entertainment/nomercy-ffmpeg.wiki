@@ -71,4 +71,4 @@ For GPU use, see [GPU-Acceleration](GPU-Acceleration).
 
 ## Platform notes
 
-The `whisper` filter is in every platform archive. You need a ggml model file. The release archives do not contain one.
+The `whisper` filter is in every platform archive. You need a ggml model file. The release archives do not contain one. Get whisper.cpp models from <https://huggingface.co/ggerganov/whisper.cpp>.

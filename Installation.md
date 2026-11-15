@@ -18,7 +18,7 @@ The name is `ffmpeg-9.0-<platform>-<release>.<ext>`. Example for release v1.0.47
 | macOS Intel | `ffmpeg-9.0-darwin-x86_64` | `.tar.gz` |
 | FreeBSD x86_64 | `ffmpeg-9.0-freebsd-x86_64` | `.tar.gz` |
 
-The `9.0` in the name is the FFmpeg release line. The binary inside says `9.0.2` when you run `ffmpeg -version`. A point release keeps the name, so download URLs do not change.
+The `9.0` in the name is the FFmpeg release line. The binary inside says `9.0.2` when you run `ffmpeg -version`. A new FFmpeg point release keeps `9.0` in the name. The release tag at the end changes with every release.
 
 See [Platforms](Platforms) for what each system needs.
 
@@ -32,10 +32,10 @@ echo "$(cat ffmpeg-9.0-linux-x86_64-v1.0.47.tar.gz.sha256)  ffmpeg-9.0-linux-x86
 
 On macOS, use `shasum -a 256 -c` instead of `sha256sum -c`.
 
-On Windows, compare the hash with PowerShell:
+On Windows, compare the hash with PowerShell. It prints `True` when they match:
 
 ```powershell
-(Get-FileHash ffmpeg-9.0-windows-x86_64-v1.0.47.zip -Algorithm SHA256).Hash
+(Get-FileHash ffmpeg-9.0-windows-x86_64-v1.0.47.zip -Algorithm SHA256).Hash -eq (Get-Content ffmpeg-9.0-windows-x86_64-v1.0.47.zip.sha256).Trim()
 ```
 
 Every release also has a `manifest.json`. It lists all archives with their SHA-256 digest and size. It also names the release tag and the commit it was built from.
@@ -44,10 +44,15 @@ The manifest is not signed. Release v1.0.47 ships no signature file.
 
 ## 3. Unpack and run
 
+The archive unpacks into the current folder, so unpack it into a folder of its own.
+
 ```sh
-tar -xzf ffmpeg-9.0-linux-x86_64-v1.0.47.tar.gz
+mkdir ffmpeg && tar -xzf ffmpeg-9.0-linux-x86_64-v1.0.47.tar.gz -C ffmpeg
+cd ffmpeg
 ./ffmpeg -version
 ```
+
+The archive holds `ffmpeg`, `ffprobe`, `ffplay`, the `espeak-ng-data` folder and two libbluray `.jar` files. Keep `espeak-ng-data` next to the binary. The `lyricsalign` filter looks for it there.
 
 On Windows, unzip the archive and run `ffmpeg.exe`.
 

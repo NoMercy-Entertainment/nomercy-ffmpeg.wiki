@@ -52,6 +52,12 @@ libgcrypt and libgpg-error are linked in with them.
 - It is a **snapshot**. It is fixed when the release is built. A disc that came out later may need a newer release, or your own `KEYDB.cfg`.
 - It is part of the release archives for every platform, as far as the build scripts show. Only the linux-x86_64 binary was inspected: it contains the compiled-in database.
 
+## Local builds
+
+A local build has no built-in AACS key database and does not link AACS and BD+ into libbluray. Those files are not in the public repository; the project's CI adds them. Everything else matches the release.
+
+See [Building-Locally](Building-Locally).
+
 ## Platform notes
 
 The build script has no platform skip, so all seven platforms build libbluray with libaacs and libbdplus. The embedded database is one very large C string, so it can only be built with GCC, Clang or MinGW, not MSVC.

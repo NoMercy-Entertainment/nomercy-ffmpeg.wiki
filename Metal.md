@@ -52,7 +52,7 @@ The build is made with osxcross. One ggml source line for macOS 15 residency set
 
 ## Verified on hardware
 
-The project ran the build on an M4 under macOS 26.5.2. The shaders compile on the real device. The `whisper` backend reports `mtl`, interactively and under launchd. This was measured on an earlier release. Other Apple Silicon chips are not verified on hardware.
+Every release candidate and release runs the Metal checks on an Apple Silicon machine; v1.0.47 passed them.
 
 ## darwin-x86_64 has no Metal
 

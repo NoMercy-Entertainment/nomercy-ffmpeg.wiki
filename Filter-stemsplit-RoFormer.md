@@ -12,12 +12,14 @@ The filter, the stems and the output pads are the same as for Spleeter. Every Sp
 | Instrumental, median SDR on the same tracks | 11.72 dB | 17.14 dB |
 | Model files | one, 39 MB | four, 639 MB to 913 MB each, 3.38 GB together |
 | Memory | about 194 MiB | the filter asks for 4.63 GB and refuses to run on a machine with less than twice that |
-| Speed on a CPU | 7 to 9 times real time | one minute of audio takes 41 to 43 minutes at 8 threads (shared Xeon E5-2680 v4, a lower bound) |
+| Speed on a CPU | 7 to 9 times real time | one minute of audio takes 41 to 43 minutes at 8 threads (measured on a shared Xeon E5-2680 v4; other CPUs differ) |
 | GPU | opt in with `use_gpu=1` | automatic since stemsplit 2.0.0 |
 
 The quality numbers were measured by the stemsplit project. Speed was measured on one machine only. A slower machine gives the same stems, later.
 
 ## The presets
+
+NoMercy's own software uses `preset=full`, `vocal_full` or `instrumental_full` with every other option at its default. `ffmpeg -h filter=stemsplit` lists the architectures, the presets and the file names a binary supports.
 
 A preset takes four files by name from `model_dir`. Empty `model_dir` is the working directory. Only the models a stem needs are loaded. `preset=full:stem=vocals` runs two models, not four.
 
@@ -86,6 +88,8 @@ Before it reads any weights, the filter adds up what the run will hold. If that 
 
 Measured peak private memory for `preset=full` is about 4.2 GiB.
 
+Loading the four models takes 22 to 39 s on the Xeon above. A single model cannot emit a stem before it has seen one 11.0 s chunk. Real-time use is not a goal.
+
 ## GPU
 
 `use_gpu=auto` is the default. RoFormer goes to a Vulkan GPU when all of these hold:
@@ -108,13 +112,13 @@ ffmpeg -i song.flac -filter_complex "[0:a]stemsplit=preset=full:cpu_fallback=0[v
 ffmpeg -i song.flac -filter_complex "[0:a]stemsplit=preset=full:use_gpu=0[voc][acc]" -map "[voc]" vocals.flac -map "[acc]" instrumental.flac
 ```
 
-The stemsplit project measured `preset=full` on an RTX 3070 at 65 seconds of work for 60 seconds of music. Its CPU needed about 54 minutes per minute of music. The four models were 108.8 to 124.9 dB from the CPU result.
+The stemsplit project measured `preset=full` on an RTX 3070 at 65 seconds of work for 60 seconds of music. Its CPU, a different machine from the Xeon above, needed about 54 minutes per minute of music. The four models were 108.8 to 124.9 dB from the CPU result.
 
 The process-wide F32 setting and its effect on `whisper` are described on [Filter-stemsplit](Filter-stemsplit#gpu-summary). More is on [GPU-Acceleration](GPU-Acceleration).
 
 ## The four models
 
-All four are on [nomercy-stemsplit-models v2026.10.31](https://github.com/NoMercy-Entertainment/nomercy-stemsplit-models/releases/tag/v2026.10.31). They are 32-bit float GGUF files. Every file has a `.sha256` sidecar. `manifest.json` lists them all and `manifest.json.sig` signs it.
+All four are on [nomercy-stemsplit-models v2026.10.31](https://github.com/NoMercy-Entertainment/nomercy-stemsplit-models/releases/tag/v2026.10.31). They are 32-bit float GGUF files. Every file has a `.sha256` sidecar. `manifest.json` lists them all and `manifest.json.sig` signs it (the models release; FFmpeg releases ship no signature).
 
 | File | Model | Author | Network | Target | Size | SHA-256 of the file |
 |---|---|---|---|---|---|---|
