@@ -114,16 +114,18 @@ The process-wide F32 setting and its effect on `whisper` are described on [Filte
 
 ## The four models
 
-All four are on [nomercy-stemsplit-models v2026.10.31](https://github.com/NoMercy-Entertainment/nomercy-stemsplit-models/releases/tag/v2026.10.31). They are 32-bit float GGUF files with `.sha256` files.
+All four are on [nomercy-stemsplit-models v2026.10.31](https://github.com/NoMercy-Entertainment/nomercy-stemsplit-models/releases/tag/v2026.10.31). They are 32-bit float GGUF files. Every file has a `.sha256` sidecar. `manifest.json` lists them all and `manifest.json.sig` signs it.
 
-| File | Model | Author | Network | Target | Size |
-|---|---|---|---|---|---|
-| `roformer-bs-vocals-revive3e-unwa-f32.gguf` | Revive 3e | unwa | BS-RoFormer | vocals | 639.1 MB |
-| `roformer-mel-vocals-becruily-f32.gguf` | becruily vocals | becruily | Mel-Band RoFormer | vocals | 912.9 MB |
-| `roformer-mel-inst-v1e-plus-unwa-f32.gguf` | v1e+ | unwa | Mel-Band RoFormer | instrumental | 912.9 MB |
-| `roformer-mel-inst-becruily-f32.gguf` | becruily instrumental | becruily | Mel-Band RoFormer | instrumental | 912.9 MB |
+| File | Model | Author | Network | Target | Size | SHA-256 of the file |
+|---|---|---|---|---|---|---|
+| `roformer-bs-vocals-revive3e-unwa-f32.gguf` | Revive 3e | unwa | BS-RoFormer | vocals | 639.1 MB | `1bc531052441ce07f9ad76ac23adff70afda1629b9b2caad13f7c649e1925041` |
+| `roformer-mel-vocals-becruily-f32.gguf` | becruily vocals | becruily | Mel-Band RoFormer | vocals | 912.9 MB | `b4d992a61b084a732e0030e40145a381a7a23e9fcf6dceb79b00a6ae4669d414` |
+| `roformer-mel-inst-v1e-plus-unwa-f32.gguf` | v1e+ | unwa | Mel-Band RoFormer | instrumental | 912.9 MB | `7b6fa3355cd58f91502901480e8b027cd05cc25d02ef434e7fa25ce965249d18` |
+| `roformer-mel-inst-becruily-f32.gguf` | becruily instrumental | becruily | Mel-Band RoFormer | instrumental | 912.9 MB | `c76f5337691d8c2bb5dc277474c52bb28910cc9b44f45811055774a88874f768` |
 
 NoMercy did not make these models. Their authors had published no licence for them when they were retrieved. The release has a notice file that records who made each model and where it comes from. It is not a licence.
+
+The notice file records each model's own digest, a hash over every weight and setting. It is not the file hash above.
 
 A file name never changes meaning. New weights get a new file name. A model that does not change keeps its file and its SHA-256 in every later release.
 

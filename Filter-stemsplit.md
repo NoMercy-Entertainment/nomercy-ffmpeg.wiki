@@ -146,7 +146,7 @@ ffmpeg -i song.flac -af "stemsplit=preset=full:stem=vocals,ametadata=mode=print"
 
 Since stemsplit 2.0.0 the filter sets `GGML_VK_DISABLE_COOPMAT=1` and `GGML_VK_DISABLE_F16=1` for its own process when `use_gpu` is `auto` or `1`. This makes ggml-vulkan compute in 32-bit float. A variable that is already set is left alone. `use_gpu=0` sets nothing.
 
-> **Warning.** These two variables are process-wide. A `whisper` filter on a GPU in the same ffmpeg process then computes in F32 too, and runs about 3.5 times slower. Run `whisper` on a GPU in a different ffmpeg process than a `stemsplit` run that uses a GPU.
+> **Warning.** These two variables are process-wide. A `whisper` filter on a GPU in the same ffmpeg process then computes in F32 too, and runs about 3.5 times slower (measured on the project's test machine). Run `whisper` on a GPU in a different ffmpeg process than a `stemsplit` run that uses a GPU.
 
 `STEMSPLIT_VK_FAST=1` in the environment keeps the card's half-precision path. `auto` then refuses such a card.
 
@@ -159,7 +159,7 @@ Details, escape hatches and measurements are on [GPU-Acceleration](GPU-Accelerat
 | `spleeter-2stems-f16.gguf` | [nomercy-stemsplit-models, release v2026.10.31](https://github.com/NoMercy-Entertainment/nomercy-stemsplit-models/releases/tag/v2026.10.31) | 39,319,552 bytes |
 | Four RoFormer files | the same release | 639 MB to 913 MB each |
 
-The release is public. No token is needed. The Spleeter file has this SHA-256: `155dc9d2e2eef70ad633af98134df29a5273defaeb98ef013d46251faa69d0ad`.
+The release is public. No token is needed. Every file has a `.sha256` sidecar. `manifest.json` lists them all and `manifest.json.sig` signs it. The four RoFormer SHA-256 values are on [Filter-stemsplit-RoFormer](Filter-stemsplit-RoFormer#the-four-models). The Spleeter file has this SHA-256: `155dc9d2e2eef70ad633af98134df29a5273defaeb98ef013d46251faa69d0ad`.
 
 Direct link to the Spleeter file:
 
