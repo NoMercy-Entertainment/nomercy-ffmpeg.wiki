@@ -48,7 +48,7 @@ How it differs from `windows-x86_64`:
 | SVT-AV1 dotprod and i8mm kernels | n/a | no | Optional extensions. Baseline NEON is on. Enabling them would raise the hardware floor for every device. |
 | Everything else | yes | yes | x264, x265, AV1, VPx, opus, xavs2, zimg, Vulkan and all NoMercy filters and muxers |
 
-This build is made with llvm-mingw (clang and lld), not GCC. The build pipeline cannot run an ARM64 Windows binary, so the build job only checks the PE header. Release candidates are run on a real ARM64 Windows machine before a release.
+This build is made with llvm-mingw (clang and lld), not GCC. The build pipeline cannot run an ARM64 Windows binary, so the build job only checks the PE header. Release candidates are checked on GitHub's hosted ARM64 Windows runner before a release.
 
 ## FreeBSD
 

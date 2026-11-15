@@ -61,7 +61,7 @@ The build script `scripts/56-omnidrive.sh` skips macOS. Every other platform bui
 | freebsd-x86_64 | yes | **no.** The drive backend is a stub there. Only `mock:` works. |
 | darwin-arm64, darwin-x86_64 | **no** | no |
 
-The source says this. Only the linux-x86_64 build was run in this documentation pass, and only against the mock backend. The library's own status is that no real OmniDrive-flashed drive has run it yet. Treat real-drive use as unverified.
+This is per the OmniDrive project. It is not checked here. Only the linux-x86_64 build was run in this documentation pass, and only against the mock backend. The library's own status is that no real OmniDrive-flashed drive has run it yet. Treat real-drive use as unverified.
 
 ## Options
 

@@ -50,9 +50,8 @@ ffmpeg -i in.mp3 -af "stemsplit=model=spleeter-2stems-f16.gguf:stem=vocals:use_g
 | Backend | Measured | Result |
 |---|---|---|
 | Vulkan, RTX 3070 | 30 s of audio, 20 runs, whole-process time | 830 ms with `use_gpu=1`, 2198 ms on the CPU (2.6 times faster) |
-| Metal, Apple M4 | 30 s of audio, 7 paired runs | 0.952 s with `use_gpu=1`, 0.945 s on the CPU. Equal on this hardware. The output is bit-identical. |
 
-See [GPU-Acceleration](GPU-Acceleration) and [Metal](Metal).
+Spleeter does not run on Metal. It uses the CPU on a Mac, whatever `use_gpu` says. See [GPU-Acceleration](GPU-Acceleration) and [Metal](Metal).
 
 ## Model
 

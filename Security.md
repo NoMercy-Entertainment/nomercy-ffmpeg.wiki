@@ -16,7 +16,7 @@ Every platform Docker image is scanned with Trivy. The results go to GitHub code
 
 ## Pinned versions
 
-Dependencies are pinned to exact versions. Test models and test clips are downloaded by SHA-256 digest, and a download that does not match fails the test. The update process is described in [UPDATE.md](https://github.com/NoMercy-Entertainment/nomercy-ffmpeg/blob/master/UPDATE.md).
+Dependencies are pinned to exact versions. Test models and test clips are downloaded and checked against a pinned SHA-256 digest. The update process is described in [UPDATE.md](https://github.com/NoMercy-Entertainment/nomercy-ffmpeg/blob/master/UPDATE.md).
 
 ## macOS
 

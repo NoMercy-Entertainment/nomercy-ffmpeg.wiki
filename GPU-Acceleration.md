@@ -33,7 +33,7 @@ Option details are on [Filter-stemsplit](Filter-stemsplit) and [Whisper-Word-Tim
 | Platform | Vulkan in the binary | Status |
 |---|---|---|
 | linux-x86_64 | Yes | Starts and runs CPU inference on Ubuntu 22.04 and Debian 12. NVENC (H.264, HEVC), CUDA decode and `whisper` on Vulkan pass with an RTX 3070 under Windows Subsystem for Linux 2. A Vulkan video path through Dozen fails cleanly. Native Linux GPU execution is not verified on hardware. |
-| linux-aarch64 | Yes | Built and verified under emulation. Not verified on hardware: no ARM GPU has been exercised. |
+| linux-aarch64 | Yes | Built. Not verified on hardware: no ARM GPU has been exercised. |
 | windows-x86_64 | Yes | GPU selection verified on an RTX 3070. |
 | windows-aarch64 | Yes | Built and checked statically. Not verified on hardware: not yet run on a Windows on ARM GPU. |
 | freebsd-x86_64 | Yes | Startup, codecs, loader and driver guard verified under FreeBSD 14.3 in QEMU. Physical GPU execution is not verified on hardware. |

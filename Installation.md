@@ -30,6 +30,14 @@ Every archive has a `.sha256` file next to it. The file holds only the hash.
 echo "$(cat ffmpeg-9.0-linux-x86_64-v1.0.47.tar.gz.sha256)  ffmpeg-9.0-linux-x86_64-v1.0.47.tar.gz" | sha256sum -c
 ```
 
+On macOS, use `shasum -a 256 -c` instead of `sha256sum -c`.
+
+On Windows, compare the hash with PowerShell:
+
+```powershell
+(Get-FileHash ffmpeg-9.0-windows-x86_64-v1.0.47.zip -Algorithm SHA256).Hash
+```
+
 Every release also has a `manifest.json`. It lists all archives with their SHA-256 digest and size. It also names the release tag and the commit it was built from.
 
 The manifest is not signed. Release v1.0.47 ships no signature file.
@@ -49,7 +57,7 @@ The binaries on macOS are ad-hoc code-signed with `rcodesign` during packaging. 
 
 ## NoMercy MediaServer
 
-The MediaServer consumes these releases. A new release can trigger a MediaServer update, and the MediaServer checks the archive digests against `manifest.json`.
+The MediaServer downloads these releases. How it updates itself and what it verifies is described by the MediaServer project. It is not verified here.
 
 ## From Node.js
 
