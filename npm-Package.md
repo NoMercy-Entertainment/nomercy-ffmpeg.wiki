@@ -41,7 +41,7 @@ FFPROBE=$(npx nomercy-ffprobe-path)
 | `NOMERCY_FFMPEG_VERSION` | Pins another release tag of this project. |
 | `NOMERCY_FFMPEG_FFVERSION` | Sets the FFmpeg version used in the archive name. |
 
-Each package version downloads the release with the same number: package 1.0.47 uses v1.0.47 and the `9.0` archives. The defaults shown in the package README on GitHub are placeholders.
+Each package version downloads the release with the same number: package 1.0.48 uses v1.0.48 and the `9.0` archives. The defaults shown in the package README on GitHub are placeholders.
 
 ## Supported platforms
 

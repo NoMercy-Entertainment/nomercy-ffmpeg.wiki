@@ -4,7 +4,7 @@ NoMercy FFmpeg is a custom build of FFmpeg 9.0 (built from the 9.0.2 point relea
 
 It is **not** stock FFmpeg. It adds filters, muxers, input protocols and codecs that the official build does not have. It is built for seven platforms and ships as one self-contained archive per platform.
 
-These pages describe the latest release, v1.0.47.
+These pages describe the latest release, v1.0.48.
 
 ## Who this is for
 

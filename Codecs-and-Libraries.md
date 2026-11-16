@@ -10,7 +10,7 @@ The build uses `--enable-gpl --enable-version3 --enable-nonfree`. It is not redi
 
 ## Library versions
 
-Versions are the pins used to build v1.0.47. A source tag can differ from the version a library prints at run time. x264 is built from its `stable` branch.
+Versions are the pins used to build v1.0.48 (the same as v1.0.47). A source tag can differ from the version a library prints at run time. x264 is built from its `stable` branch.
 
 ### Video codecs
 
@@ -96,7 +96,7 @@ Versions are the pins used to build v1.0.47. A source tag can differ from the ve
 | espeak-ng | 1.52.0 | Phonemes for `lyricsalign` |
 | Tesseract | 5.5.4 | OCR |
 | Leptonica | 1.87.0 | Image library under Tesseract |
-| libvmaf | 3.1.0 | VMAF quality scores |
+| libvmaf | 3.1.0 | VMAF quality scores. The built-in models are compiled in since v1.0.48, so a plain `libvmaf` filter needs no model file (default `vmaf_v0.6.1`; also `vmaf_v0.6.1neg`, the `4k` and `float` models). Earlier releases had no built-in model. The bootstrap set `vmaf_b_v0.6.3` does not load. |
 | Chromaprint | 1.6.0 | Audio fingerprints |
 | FFTW | 3.3.11 | FFT library for Chromaprint |
 

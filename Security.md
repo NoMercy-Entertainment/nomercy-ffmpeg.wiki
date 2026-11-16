@@ -6,7 +6,7 @@ This page says what protects a release and where the open issues are listed.
 
 - Every archive has a `.sha256` file.
 - `manifest.json` lists every archive with its SHA-256 digest and size.
-- The manifest is not signed. Release v1.0.47 ships no signature.
+- The manifest is not signed. Release v1.0.48 ships no signature.
 
 How to check an archive is on [Installation](Installation).
 
