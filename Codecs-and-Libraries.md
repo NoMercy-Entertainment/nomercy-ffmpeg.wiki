@@ -1,6 +1,6 @@
 # Codecs and Libraries
 
-This page lists what is built into NoMercy FFmpeg 9.0 (source release 9.0.2): the libraries and their versions, the hardware acceleration per platform, the configure options and the differences from a stock build. It describes v1.0.47.
+This page lists what is built into NoMercy FFmpeg 9.0 (source release 9.0.2): the libraries and their versions, the hardware acceleration per platform, the configure options and the differences from a stock build. It describes v1.0.49.
 
 All codec and support libraries are linked into the executable. There are no `.so`, `.dll` or `.dylib` files to install. The NoMercy-only parts are on their own pages. See [NoMercy-only components](#nomercy-only-components).
 
@@ -10,7 +10,7 @@ The build uses `--enable-gpl --enable-version3 --enable-nonfree`. It is not redi
 
 ## Library versions
 
-Versions are the pins used to build v1.0.48 (the same as v1.0.47). A source tag can differ from the version a library prints at run time. x264 is built from its `stable` branch.
+Versions are the pins used to build v1.0.49. A source tag can differ from the version a library prints at run time. x264 is built from its `stable` branch.
 
 ### Video codecs
 
@@ -43,6 +43,13 @@ Versions are the pins used to build v1.0.48 (the same as v1.0.47). A source tag 
 | Opus | 1.6.1 | Opus |
 | Vorbis | 1.3.7 | Vorbis |
 | Ogg | 1.3.6 | Ogg container support |
+
+### Audio processing
+
+| Library | Version | Used for |
+|---|---|---|
+| Rubber Band | 4.0.0 | The `rubberband` filter: tempo and pitch, each on its own. Patched: R3 engine option and no start delay. See [Filter-rubberband](Filter-rubberband). Since v1.0.49 |
+| libsoxr | 0.1.3 | The SoX resampler: `aresample=resampler=soxr`. Since v1.0.49 |
 
 ### Disc, network and container support
 
@@ -107,7 +114,7 @@ Versions are the pins used to build v1.0.48 (the same as v1.0.47). A source tag 
 | nv-codec-headers | 13.0.19.0 | NVENC, NVDEC and CUDA headers |
 | AMF | 1.5.2 | AMD Advanced Media Framework headers |
 | libvpl | 2.16.0 | Intel oneVPL, for Quick Sync |
-| libva | 2.23.0 | VAAPI (Linux) |
+| libva | 2.24.1 | VAAPI (Linux). 2.24.1 since v1.0.49 (CVE-2026-56438) |
 | libdrm | 2.4.134 | Direct Rendering Manager (Linux) |
 | Vulkan-Headers | 1.4.353 | Vulkan headers |
 | shaderc | 2026.2 | Shader compiler libraries |
@@ -178,6 +185,7 @@ Each has its own page.
 | HLS master playlist | Muxer patch | [HLS-Master-Playlist](HLS-Master-Playlist) |
 | Blu-ray AACS and BD+ | Libraries linked into libbluray | [AACS-and-BDplus](AACS-and-BDplus) |
 | Automatic output directories | Option | [Auto-Create-Directories](Auto-Create-Directories) |
+| `rubberband` engine and start delay | Patch to a stock filter | [Filter-rubberband](Filter-rubberband) |
 
 Other built-in features that are not NoMercy-only:
 
@@ -231,7 +239,7 @@ Every other flag in the next section is on all seven platforms.
 
 ## Configure options
 
-These are the `--enable` options in the v1.0.47 linux-x86_64 build. `ffmpeg -version` prints the exact line of the binary you run.
+These are the `--enable` options in the v1.0.49 linux-x86_64 build. `ffmpeg -version` prints the exact line of the binary you run.
 
 ```bash
 # Core
@@ -242,6 +250,7 @@ These are the `--enable` options in the v1.0.47 linux-x86_64 build. `ffmpeg -ver
 # Audio codecs
 --enable-libfdk-aac --enable-libmp3lame --enable-libopus --enable-libvorbis
 --enable-libtwolame --enable-libtheora
+--enable-librubberband --enable-libsoxr
 
 # Video codecs
 --enable-libx264 --enable-libx265

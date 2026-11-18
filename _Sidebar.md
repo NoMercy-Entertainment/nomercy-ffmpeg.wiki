@@ -18,6 +18,7 @@
 - [Filter-trailingsilence](Filter-trailingsilence)
 - [Filter-keydetect](Filter-keydetect)
 - [Filter-beatdetect](Filter-beatdetect)
+- [Filter-rubberband](Filter-rubberband)
 - [Muxer-Sprite-Sheet](Muxer-Sprite-Sheet)
 - [Muxer-Chapter-VTT](Muxer-Chapter-VTT)
 - [Muxer-VOBsub](Muxer-VOBsub)

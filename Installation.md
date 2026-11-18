@@ -6,7 +6,7 @@ You download one archive for your platform, check it, and unpack it. There is no
 
 Releases are on the [releases page](https://github.com/NoMercy-Entertainment/nomercy-ffmpeg/releases). Each release has one archive per platform.
 
-The name is `ffmpeg-9.0-<platform>-<release>.<ext>`. Example for release v1.0.48 on Linux x86_64: `ffmpeg-9.0-linux-x86_64-v1.0.48.tar.gz`.
+The name is `ffmpeg-9.0-<platform>-<release>.<ext>`. Example for release v1.0.49 on Linux x86_64: `ffmpeg-9.0-linux-x86_64-v1.0.49.tar.gz`.
 
 | Platform | Name before the release tag | Extension |
 |---|---|---|
@@ -27,7 +27,7 @@ See [Platforms](Platforms) for what each system needs.
 Every archive has a `.sha256` file next to it. The file holds only the hash.
 
 ```sh
-echo "$(cat ffmpeg-9.0-linux-x86_64-v1.0.48.tar.gz.sha256)  ffmpeg-9.0-linux-x86_64-v1.0.48.tar.gz" | sha256sum -c
+echo "$(cat ffmpeg-9.0-linux-x86_64-v1.0.49.tar.gz.sha256)  ffmpeg-9.0-linux-x86_64-v1.0.49.tar.gz" | sha256sum -c
 ```
 
 On macOS, use `shasum -a 256 -c` instead of `sha256sum -c`.
@@ -35,19 +35,19 @@ On macOS, use `shasum -a 256 -c` instead of `sha256sum -c`.
 On Windows, compare the hash with PowerShell. It prints `True` when they match:
 
 ```powershell
-(Get-FileHash ffmpeg-9.0-windows-x86_64-v1.0.48.zip -Algorithm SHA256).Hash -eq (Get-Content ffmpeg-9.0-windows-x86_64-v1.0.48.zip.sha256).Trim()
+(Get-FileHash ffmpeg-9.0-windows-x86_64-v1.0.49.zip -Algorithm SHA256).Hash -eq (Get-Content ffmpeg-9.0-windows-x86_64-v1.0.49.zip.sha256).Trim()
 ```
 
 Every release also has a `manifest.json`. It lists all archives with their SHA-256 digest and size. It also names the release tag and the commit it was built from.
 
-The manifest is not signed. Release v1.0.48 ships no signature file.
+The manifest is not signed. Release v1.0.49 ships no signature file.
 
 ## 3. Unpack and run
 
 The archive unpacks into the current folder, so unpack it into a folder of its own.
 
 ```sh
-mkdir ffmpeg && tar -xzf ffmpeg-9.0-linux-x86_64-v1.0.48.tar.gz -C ffmpeg
+mkdir ffmpeg && tar -xzf ffmpeg-9.0-linux-x86_64-v1.0.49.tar.gz -C ffmpeg
 cd ffmpeg
 ./ffmpeg -version
 ```
