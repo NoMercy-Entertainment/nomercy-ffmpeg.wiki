@@ -1,6 +1,6 @@
 # Metal
 
-Metal is the GPU path on Apple Silicon. It is part of the `darwin-arm64` build. macOS has no Vulkan in this project. For Vulkan on the other platforms see [GPU-Acceleration](GPU-Acceleration).
+Metal is the GPU path on macOS. It is part of both Mac builds: `darwin-arm64` (Apple Silicon) and, since v1.0.50, `darwin-x86_64` (Intel Macs). An Intel Mac uses it only with a discrete GPU that reports Metal 3; see [Intel Macs](#intel-macs). macOS has no Vulkan in this project. For Vulkan on the other platforms see [GPU-Acceleration](GPU-Acceleration).
 
 ## What runs on Metal
 
@@ -29,7 +29,7 @@ A speed or bit-identity comparison of Spleeter with `use_gpu=1` against `use_gpu
 
 ## The backend name is `mtl`
 
-ggml's registry calls the backend `MTL`. This project lower-cases whatever the registry reports. On `darwin-arm64` the log and the metadata read:
+ggml's registry calls the backend `MTL`. This project lower-cases whatever the registry reports. On an Apple Silicon Mac the log and the metadata read:
 
 ```
 whisper: ggml backend 'mtl' (Apple M4 Pro).
@@ -52,16 +52,36 @@ The build is made with osxcross. One ggml source line for macOS 15 residency set
 
 ## Verified on hardware
 
-Every release candidate and release runs the Metal checks on an Apple Silicon machine; v1.0.47 passed them.
+Every release candidate and release runs the Metal checks on an Apple Silicon machine; v1.0.50 passed them.
 
-## darwin-x86_64 has no Metal
+Metal on an Intel Mac is **not verified on hardware**. See the next section.
 
-Two reasons, either one is enough.
+## Intel Macs
 
-- ggml's Metal backend calls macOS APIs that exist only from macOS 10.15, without a guard. The `darwin-x86_64` build targets macOS 10.13. An older Intel Mac would crash instead of falling back.
-- ggml's fast paths depend on the `Apple7` and `Metal3` GPU feature sets. No Intel or AMD GPU reports them. Those Macs would take ggml's slow generic paths, which is worse than doing nothing.
+Since v1.0.50 the `darwin-x86_64` build carries the same Metal backend as `darwin-arm64`. The filters follow the same rules as on Apple Silicon; see the table at the top. Whether Metal is used is decided at run time, from the Mac's default GPU.
 
-So the split follows the architecture. Apple Silicon gets the Metal path. Intel Macs stay on the CPU.
+| The Mac's default GPU | What runs |
+|---|---|
+| A discrete GPU that reports Metal 3: AMD Vega and the Radeon 5000 and 6000 series, on macOS 13 or later | Metal |
+| A discrete GPU without Metal 3: Radeon Pro 4xx and 5xx, RX 580 | The CPU |
+| Integrated graphics only | The CPU, as before v1.0.50 |
+| Any GPU on a macOS that cannot report the GPU family (older than 10.15) | The CPU |
+
+Why the rule is this strict:
+
+- Without Metal 3, ggml refuses the matrix products on the GPU. The graph then moves between GPU and CPU for every one of them. That is slower than the CPU alone.
+- Intel's integrated GPUs report Metal 3 too. Nobody has measured one with this backend, and they share memory and power with the CPU. They stay on the CPU until someone measures them.
+
+Two environment variables change the choice:
+
+| Variable | Effect |
+|---|---|
+| `NOMERCY_GGML_METAL=1` | Takes the default GPU regardless of the rule above. It is meant for measuring the GPUs the rule leaves out. |
+| `NOMERCY_GGML_GPU=0` | Keeps every filter on the CPU. This works on every platform. |
+
+Read `lavfi.whisper.backend` to see what ran: `mtl` or `cpu`.
+
+**Not run on an Intel Mac yet.** The build is checked in CI: the backend is in the binary, and on a Mac without a discrete GPU the filters stay on the CPU. That the Metal result equals the CPU's, and that it is faster, is not measured. `tools/metal/check-intel-mac.sh` in the repository measures both on such a Mac.
 
 ## CPU on the Mac
 

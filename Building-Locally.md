@@ -20,15 +20,15 @@ You can build all seven platforms on one Linux x86_64 machine. The Linux ARM64, 
 | Service | Archive written to `./output` |
 |---|---|
 | `ffmpeg-base` | none (the shared base image) |
-| `ffmpeg-linux-x86_64` | `ffmpeg-9.0-linux-x86_64.tar.gz` |
-| `ffmpeg-linux-aarch64` | `ffmpeg-9.0-linux-aarch64.tar.gz` |
-| `ffmpeg-windows-x86_64` | `ffmpeg-9.0-windows-x86_64.zip` |
-| `ffmpeg-windows-aarch64` | `ffmpeg-9.0-windows-aarch64.zip` |
-| `ffmpeg-darwin-x86_64` | `ffmpeg-9.0-darwin-x86_64.tar.gz` |
-| `ffmpeg-darwin-arm64` | `ffmpeg-9.0-darwin-arm64.tar.gz` |
-| `ffmpeg-freebsd-x86_64` | `ffmpeg-9.0-freebsd-x86_64.tar.gz` |
+| `ffmpeg-linux-x86_64` | `ffmpeg-9.1-linux-x86_64.tar.gz` |
+| `ffmpeg-linux-aarch64` | `ffmpeg-9.1-linux-aarch64.tar.gz` |
+| `ffmpeg-windows-x86_64` | `ffmpeg-9.1-windows-x86_64.zip` |
+| `ffmpeg-windows-aarch64` | `ffmpeg-9.1-windows-aarch64.zip` |
+| `ffmpeg-darwin-x86_64` | `ffmpeg-9.1-darwin-x86_64.tar.gz` |
+| `ffmpeg-darwin-arm64` | `ffmpeg-9.1-darwin-arm64.tar.gz` |
+| `ffmpeg-freebsd-x86_64` | `ffmpeg-9.1-freebsd-x86_64.tar.gz` |
 
-Local archives carry no release tag. Release archives are named `ffmpeg-9.0-<platform>-<release>.<ext>`.
+Local archives carry no release tag. Release archives are named `ffmpeg-9.1-<platform>-<release>.<ext>`.
 
 ## Build one platform
 
@@ -64,13 +64,13 @@ Local archives carry no release tag. Release archives are named `ffmpeg-9.0-<pla
 
    ```sh
    mkdir work
-   tar -xzf output/ffmpeg-9.0-linux-x86_64.tar.gz -C work
+   tar -xzf output/ffmpeg-9.1-linux-x86_64.tar.gz -C work
    ./work/ffmpeg -version
    ```
 
-   The version line says `9.0.2`. The `9.0` in the archive name is the release line.
+   The version line says `9.1`. The `9.1` in the archive name is the release line.
 
-For a Windows archive use `unzip output/ffmpeg-9.0-windows-x86_64.zip -d work`.
+For a Windows archive use `unzip output/ffmpeg-9.1-windows-x86_64.zip -d work`.
 
 You can only run the binary of your own platform. The other archives are for the test machines.
 
@@ -81,7 +81,7 @@ A local build has no built-in AACS key database and does not link AACS and BD+ i
 Run the checks from the repository root.
 
 ```sh
-tests/smoke.sh work 9.0 linux-x86_64
+tests/smoke.sh work 9.1 linux-x86_64
 tests/tests.sh "$(pwd)/work"
 tests/unit/run.sh
 ```
@@ -89,7 +89,7 @@ tests/unit/run.sh
 On Windows, with a Windows x86_64 archive unpacked into `work`:
 
 ```powershell
-./tests/smoke.ps1 -Workspace "$PWD/work" -ExpectedVersion 9.0 -Platform windows-x86_64
+./tests/smoke.ps1 -Workspace "$PWD/work" -ExpectedVersion 9.1 -Platform windows-x86_64
 ./tests/tests.ps1 -Workspace "$PWD/work" -Platform windows-x86_64
 ```
 

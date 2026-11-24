@@ -2,7 +2,7 @@
 
 `beatdetect` reports a track's tempo in BPM, where its beats fall, and how much to trust the answer. It is an audio filter. The audio passes through unchanged. The result is written as frame metadata and to the log.
 
-The filter comes from the ffmpeg-beatdetect project, pinned to a release. This build ships beatdetect **1.4.0**. `ffmpeg -h filter=beatdetect` prints the version.
+The filter comes from the ffmpeg-beatdetect project, pinned to a release. This build ships beatdetect **1.4.1**. `ffmpeg -h filter=beatdetect` prints the version.
 
 ## Quick example
 
@@ -24,7 +24,7 @@ How the method works: an onset envelope from a spectral-flux STFT, autocorrelati
 
 ## Options
 
-The table is copied from `ffmpeg -h filter=beatdetect` of v1.0.47.
+The table is copied from `ffmpeg -h filter=beatdetect` of v1.0.50.
 
 | Option | Type | Default | Range | What it does |
 |---|---|---|---|---|
@@ -79,6 +79,17 @@ Each key is `lavfi.beatdetect.<key>`.
 
 On real music, `confidence` works as a *don't trust this* flag. It does not pick the octave. When no periodicity is found at all, the filter reports `bpm=0` with `confidence=0`. It never reports a round number that looks like a tempo.
 
+### Beats where the track has no beat
+
+A track can open or end without its beat: silence, a tone, pads, a voice. The filter locks onto the beat where it is heard. Since beatdetect 1.4.1 the beats before the first lock and after the last are counted from the lock, on the straight line through the beats it heard there. So the whole beat list is on one grid.
+
+- A stretch without the beat does not become a tempo segment of its own (`tempo_segmentN`).
+- A lock that is not straight over 64 beats, for example a live drummer, is left as the tracker found it.
+
+Before 1.4.1 the beat list followed whatever moved in such a stretch. On one real track it ran half a beat out for 34 s and then slid onto the kit over 28 beats. On that track the first 45 s are now a median 0.7 ms from the kit's grid. It was 227 ms.
+
+Compared with 1.4.0, values move in `beatsN`, `tempo_wander`, `no_pulseN` and `tempo_segmentN` on tracks with such a stretch. On 48 library tracks, 36 beat lists changed, most by the few beats before the first hit or after the last. `bpm`, `confidence`, `beat_offset_ms` and the bar do not move.
+
 ### The log line
 
 The pre-rework output is kept byte for byte, because other programs scrape it:
@@ -98,4 +109,4 @@ ffmpeg -hide_banner -nostats -i song.flac -af beatdetect -f null - 2>&1 \
 
 The filter is in every platform archive. It needs no model and no extra files. It is built into FFmpeg without extra libraries.
 
-Both v1.0.46 and v1.0.47 ship beatdetect 1.4.0.
+v1.0.46 to v1.0.49 ship beatdetect 1.4.0. v1.0.50 ships 1.4.1.

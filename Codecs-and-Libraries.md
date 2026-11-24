@@ -1,6 +1,6 @@
 # Codecs and Libraries
 
-This page lists what is built into NoMercy FFmpeg 9.0 (source release 9.0.2): the libraries and their versions, the hardware acceleration per platform, the configure options and the differences from a stock build. It describes v1.0.49.
+This page lists what is built into NoMercy FFmpeg 9.1: the libraries and their versions, the hardware acceleration per platform, the configure options and the differences from a stock build. It describes v1.0.50.
 
 All codec and support libraries are linked into the executable. There are no `.so`, `.dll` or `.dylib` files to install. The NoMercy-only parts are on their own pages. See [NoMercy-only components](#nomercy-only-components).
 
@@ -10,7 +10,7 @@ The build uses `--enable-gpl --enable-version3 --enable-nonfree`. It is not redi
 
 ## Library versions
 
-Versions are the pins used to build v1.0.49. A source tag can differ from the version a library prints at run time. x264 is built from its `stable` branch.
+Versions are the pins used to build v1.0.50. A source tag can differ from the version a library prints at run time. x264 is built from its `stable` branch.
 
 ### Video codecs
 
@@ -56,7 +56,7 @@ Versions are the pins used to build v1.0.49. A source tag can differ from the ve
 | Library | Version | Used for |
 |---|---|---|
 | libbluray | 1.4.1 | Blu-ray reading |
-| libaacs | 0.11.1 | AACS decryption for Blu-ray |
+| libaacs | 0.11.1 | AACS decryption for Blu-ray. Patched since v1.0.50: the path resolver fix of its master (CVE-2026-133306) |
 | libbdplus | 0.2.0 | BD+ support for Blu-ray |
 | libgcrypt | 1.12.2 | Crypto for libaacs |
 | libgpg-error | 1.61 | Dependency of libgcrypt |
@@ -87,7 +87,7 @@ Versions are the pins used to build v1.0.49. A source tag can differ from the ve
 | libplacebo | 7.360.1 | GPU video processing on Vulkan |
 | frei0r | 3.2.1 | frei0r plugin API |
 | AviSynth+ | 3.7.5 | AviSynth input |
-| librsvg | 2.61.5 | SVG rendering (Linux x86_64 and Windows x86_64 only) |
+| librsvg | 2.61.5 | SVG rendering (Linux x86_64 and Windows x86_64 only). Since v1.0.50 built with the `url` crate 2.5.9 (RUSTSEC-2026-0592) |
 | Cairo | 1.18.4 | Part of the librsvg stack |
 | Pango | 1.57.0 | Part of the librsvg stack |
 | GLib | 2.88.4 | Part of the librsvg stack |
@@ -99,7 +99,7 @@ Versions are the pins used to build v1.0.49. A source tag can differ from the ve
 
 | Library | Version | Used for |
 |---|---|---|
-| whisper.cpp (with ggml) | 1.9.1 | Speech recognition engine, and the ggml engine under `stemsplit` and `lyricsalign` |
+| whisper.cpp (with ggml) | 1.9.1 | Speech recognition engine, and the ggml engine under `stemsplit` and `lyricsalign`. Since v1.0.50 with the GGUF loader fix of 1.9.5 applied (CVE-2026-116840) |
 | espeak-ng | 1.52.0 | Phonemes for `lyricsalign` |
 | Tesseract | 5.5.4 | OCR |
 | Leptonica | 1.87.0 | Image library under Tesseract |
@@ -216,9 +216,9 @@ The binary detects hardware at run time. Hardware encoders and decoders are comp
 Notes:
 
 - D3D12VA covers decode of H.264, HEVC, AV1, VP9, MPEG-2, VC-1 and WMV3, H.264, HEVC and AV1 encode, and scale and deinterlace filters. It is on both Windows builds since v1.0.46. windows-aarch64 had it earlier.
-- FFmpeg 9.0 has no `--enable-libshaderc` option. The Vulkan shaders are compiled at build time with a `glslc`-compatible tool. The binary reports `--glslc=/usr/bin/glslangValidator`.
+- FFmpeg 9.1 has no `--enable-libshaderc` option. The Vulkan shaders are compiled at build time with a `glslc`-compatible tool. The binary reports `--glslc=/usr/bin/glslangValidator`.
 - Quick Sync, AMF, NVENC and CUDA need the vendor driver on the host. They are not shipped.
-- The `hwaccels` line of the v1.0.47 linux-x86_64 binary lists `cuda`, `vaapi`, `qsv`, `drm`, `opencl`, `vulkan` and `amf`.
+- The `hwaccels` line of the v1.0.50 linux-x86_64 binary lists `cuda`, `vaapi`, `qsv`, `drm`, `opencl`, `vulkan` and `amf`.
 - GPU use by `whisper`, `stemsplit` and `lyricsalign` is a separate matter. See [GPU-Acceleration](GPU-Acceleration).
 
 ## Differences between platforms
@@ -239,7 +239,7 @@ Every other flag in the next section is on all seven platforms.
 
 ## Configure options
 
-These are the `--enable` options in the v1.0.49 linux-x86_64 build. `ffmpeg -version` prints the exact line of the binary you run.
+These are the `--enable` options in the v1.0.50 linux-x86_64 build. `ffmpeg -version` prints the exact line of the binary you run.
 
 ```bash
 # Core

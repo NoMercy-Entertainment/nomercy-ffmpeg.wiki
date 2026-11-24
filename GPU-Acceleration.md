@@ -1,6 +1,6 @@
 # GPU Acceleration
 
-The ggml filters `whisper`, `stemsplit` and `lyricsalign` can run on a GPU through Vulkan. The Vulkan backend is compiled into the executable on Linux, Windows and FreeBSD. Apple Silicon uses Metal instead. See [Metal](Metal).
+The ggml filters `whisper`, `stemsplit` and `lyricsalign` can run on a GPU through Vulkan. The Vulkan backend is compiled into the executable on Linux, Windows and FreeBSD. macOS uses Metal instead. See [Metal](Metal).
 
 If there is no usable GPU, the filters run on the CPU. The command line does not change.
 
@@ -38,7 +38,7 @@ Option details are on [Filter-stemsplit](Filter-stemsplit) and [Whisper-Word-Tim
 | windows-aarch64 | Yes | Built and checked statically. Not verified on hardware: not yet run on a Windows on ARM GPU. |
 | freebsd-x86_64 | Yes | Startup, codecs, loader and driver guard verified under FreeBSD 14.3 in QEMU. Physical GPU execution is not verified on hardware. |
 | darwin-arm64 | No | Uses Metal. See [Metal](Metal). |
-| darwin-x86_64 | No | No Vulkan and no Metal. See [Metal](Metal). |
+| darwin-x86_64 | No | Uses Metal when the default GPU is a discrete one that reports Metal 3, since v1.0.50. Otherwise the CPU. Not verified on hardware. See [Metal](Metal#intel-macs). |
 
 ## See what ran
 

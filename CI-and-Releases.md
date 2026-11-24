@@ -62,7 +62,7 @@ A PR from `dev` to `master` starts the build. These jobs run in order:
 6. **Trivy** scans every image. The results go to GitHub code scanning. See [Security](Security).
 7. **Publish** a prerelease named `vX.Y.Z-rc`, with the archives, a `.sha256` file for each, and `manifest.json`.
 
-On darwin-arm64, Metal checks run on Apple Silicon. They report; they do not block the release.
+On darwin-arm64, Metal checks run on Apple Silicon. They report; they do not block the release. The smoke test of the darwin-x86_64 archive requires the Metal backend to be in the binary.
 
 Every push to the PR builds and publishes the candidate again. The old one is deleted first.
 
@@ -120,7 +120,7 @@ A squash merge pushes to `master`. Then `main.yml`:
 4. Deletes the `-rc` prerelease.
 5. Scans the images with Trivy.
 
-The archives are named `ffmpeg-9.0-<platform>-vX.Y.Z.<ext>`. See [Installation](Installation).
+The archives are named `ffmpeg-9.1-<platform>-vX.Y.Z.<ext>`. See [Installation](Installation).
 
 ## npm
 

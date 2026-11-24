@@ -35,7 +35,7 @@ tests/smoke.sh <workspace> <expected_version> [platform]
 ./tests/smoke.ps1 -Workspace <dir> -ExpectedVersion <version> -Platform <platform>
 ```
 
-`<workspace>` is the folder where you unpacked the archive. CI passes the release line, `9.0`, as the expected version. The check looks for that text in `ffmpeg -version`, which says `9.0.2`.
+`<workspace>` is the folder where you unpacked the archive. CI passes the release line, `9.1`, as the expected version. The check looks for that text in `ffmpeg -version`, which says `9.1`.
 
 A runner cannot execute a binary built for another CPU or another OS. For those platforms the script does not execute anything. It checks the file header instead (ELF for Linux and FreeBSD, PE for Windows ARM64). That is what the CI smoke job does for `linux-aarch64`, `freebsd-x86_64` and `windows-aarch64`.
 

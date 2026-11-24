@@ -8,7 +8,7 @@ The language report is a separate patch: [Whisper-Language-Detection](Whisper-La
 
 **Since:** v1.0.45.
 
-**Every new option defaults to the old behaviour.** Without them, `format=json` and `format=srt` output is what it was before v1.0.45. The one deliberate exception is the segment end rule below.
+**Every new option defaults to the old behaviour.** Without them, `format=json` and `format=srt` output is what it was before v1.0.45. The one deliberate exception is the segment end rule below. Since v1.0.50 every JSON segment line also has a `language` field. That one comes from FFmpeg 9.1, not from this patch.
 
 ## Quick example
 
@@ -44,10 +44,10 @@ The filter also has `vad_model`, `vad_threshold`, `vad_min_speech_duration` and 
 The output is JSON Lines. The `detected_language` line comes first. With `word_timestamps=1` a segment line looks like this. Times are absolute milliseconds, like `start` and `end`.
 
 ```json
-{"start":0,"end":2944,"text":"And so, my fellow Americans!","words":[{"text":"And","start":520,"end":760,"p":0.578},{"text":"so,","start":760,"end":1120,"p":0.680}]}
+{"start":0,"end":2000,"text":"And so am I fellow Americans.","language":"en","words":[{"text":"And","start":760,"end":1040,"p":0.745},{"text":"so","start":1040,"end":1400,"p":0.918}]}
 ```
 
-This line shape was produced on v1.0.47 with `ggml-base.en.bin`, `dtw=base.en` and `word_timestamps=1`.
+This line shape was produced on v1.0.50 with `ggml-tiny.en.bin`, `dtw=tiny.en` and `word_timestamps=1`. The `language` field is new in v1.0.50; see [Whisper-Language-Detection](Whisper-Language-Detection).
 
 How the word times are made:
 
@@ -61,7 +61,7 @@ How the word times are made:
 
 A segment, and so its last word, ends inside the audio its window held. whisper pads every window to 30 s. A segment without a closing timestamp token used to end where that padding ends. With `vad_model` that was up to 30 s past the speech, overlapping the next segment. A segment that starts in the padding came from nothing in the audio and is not written.
 
-This is the one default that changed in v1.0.45. Everything else is byte for byte what v1.0.44 wrote.
+This is the one default that changed in v1.0.45. Everything else was byte for byte what v1.0.44 wrote, until FFmpeg 9.1 added the `language` field to the JSON lines in v1.0.50.
 
 ## Things to know
 

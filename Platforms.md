@@ -58,6 +58,8 @@ The supported baseline is FreeBSD 14.3. The binary links the FreeBSD base system
 
 Both builds are ad-hoc code-signed. See [Installation](Installation).
 
+Both builds carry the Metal backend for the ggml filters. An Intel Mac uses it only with a discrete GPU that reports Metal 3. See [Metal](Metal).
+
 ## npm support
 
 The [npm-Package](npm-Package) supports six of these platforms. FreeBSD is not one of them.
